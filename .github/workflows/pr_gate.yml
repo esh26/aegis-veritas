@@ -1,0 +1,25 @@
+name: Aegis Veritas PR Gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lint registers and cross-references
+        run: python core/register_linter.py
+
+      - name: Run fail-closed gate suite
+        run: python run_gate.py
+
+      - name: Verify evidence hash chain
+        run: python core/hash_chain.py
