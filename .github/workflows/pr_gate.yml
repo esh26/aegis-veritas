@@ -20,6 +20,9 @@ jobs:
 
       - name: Run fail-closed gate suite
         run: python run_gate.py--no-seal
+    
+      - name: Run tamper-detection test
+        run: python -m tests.test_tamper
 
       - name: Verify evidence hash chain
         run: python core/hash_chain.py
