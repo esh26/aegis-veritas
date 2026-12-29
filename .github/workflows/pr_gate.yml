@@ -19,7 +19,7 @@ jobs:
         run: python core/register_linter.py
 
       - name: Run fail-closed gate suite
-        run: python run_gate.py--no-seal
+        run: python run_gate.py --no-seal
     
       - name: Run tamper-detection test
         run: python -m tests.test_tamper
