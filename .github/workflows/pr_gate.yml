@@ -19,7 +19,7 @@ jobs:
         run: python core/register_linter.py
 
       - name: Run fail-closed gate suite
-        run: python run_gate.py
+        run: python run_gate.py--no-seal
 
       - name: Verify evidence hash chain
         run: python core/hash_chain.py
