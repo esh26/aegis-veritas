@@ -1,3 +1,4 @@
+import os
 import shutil
 import tempfile
 from pathlib import Path
@@ -5,6 +6,7 @@ from core.hash_chain import verify_chain
 
 
 def test_tamper_detected() -> None:
+    orig_cwd = Path.cwd()
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         shutil.copytree("registers", tmp_dir / "registers")
@@ -16,14 +18,14 @@ def test_tamper_detected() -> None:
         nc_file.write_text(data.replace("SAFE", "TAMPERED", 1), encoding="utf-8")
 
         try:
-            verify_chain(
-                manifest_path=tmp_dir / "evidence" / "chain_manifest.json",
-                base_dir=tmp_dir,
-            )
+            os.chdir(tmp_dir)
+            verify_chain()
             raise AssertionError("Expected verify_chain() to fail on tampered CSV!")
         except SystemExit as exc:
             assert exc.code != 0, "Expected non-zero exit code on tamper"
             print("[OK] Tamper test passed: modified CSV triggered fail-closed exit.")
+        finally:
+            os.chdir(orig_cwd)
 
 
 if __name__ == "__main__":
