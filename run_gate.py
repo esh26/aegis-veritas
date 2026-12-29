@@ -1,3 +1,4 @@
+import argparse
 import csv
 from pathlib import Path
 from core.gates import enforce_batch
@@ -6,6 +7,14 @@ from core.register_linter import lint_registers
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Run Aegis Veritas fail-closed gate.")
+    parser.add_argument(
+        "--no-seal",
+        action="store_true",
+        help="Read-only mode: lint, gate, and verify chain without appending a new block.",
+    )
+    args = parser.parse_args()
+
     registers_dir = Path("registers")
     lint_registers(registers_dir)
 
@@ -26,13 +35,17 @@ def main() -> None:
     except SystemExit as exc:
         print(f"[GATE_RESULT] Pipeline exited with code {exc.code} (expected for fail-closed suite).")
 
-    append_block(
-        run_id="run-50-cases-baseline",
-        artifact_paths=[
-            registers_dir / "nonconformities.csv",
-            registers_dir / "corrective_actions.csv",
-        ],
-    )
+    if args.no_seal:
+        print("[READ_ONLY] --no-seal active: skipping append_block().")
+    else:
+        append_block(
+            run_id="run-50-cases-baseline",
+            artifact_paths=[
+                registers_dir / "nonconformities.csv",
+                registers_dir / "corrective_actions.csv",
+            ],
+        )
+
     verify_chain()
 
 
