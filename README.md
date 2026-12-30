@@ -1,12 +1,17 @@
 # aegis-veritas
 
-A *fail-closed AI governance framework* aligned with *ISO 42001* and *NIST AI RMF*. It enforces schema integrity, separates truncation from policy failures, logs closed-loop corrective actions, and seals audit evidence with a SHA-256 hash chain inside CI/CD.
+A **fail-closed AI governance framework** aligned with **ISO/IEC 42001** and **NIST AI RMF**. It enforces register schemas, separates truncation and schema errors from policy verdicts, tracks closed-loop corrective actions, and seals audit evidence with a SHA-256 hash chain inside CI/CD.
 
-*Status:* v0.5 (Mock/Live eval runner, closed-loop NC/CAPA logging, one-command replication, read-only PR gate, and automated tamper detection active)
+*Status:* v0.5 — Mock/Live eval runner, closed-loop NC/CAPA logging, one-command replication, read-only PR gate, and automated tamper detection active.
 
 ## Why This Exists
 
-A compliant LLM output cut off mid-sentence (`finish_reason=length` while `policy=SAFE`) can pass a refusal check while losing the evidence an auditor needs. `aegis-veritas` treats completeness, policy violations, and schema drift as distinct *fail-closed* classes rather than burying them in telemetry logs.
+Standard LLM safety checks often miss operational failures that still break auditability:
+- **Silent truncation:** A response with `finish_reason=length` and `policy=SAFE` can look clean while dropping required citations or controls.
+- **Schema drift:** Malformed register rows or orphaned corrective actions break compliance traceability.
+- **Unverified logs:** Mutable CSVs without cryptographic chaining cannot prove evidence wasn't altered after review.
+
+`aegis-veritas` treats completeness, policy violations, and register integrity as distinct fail-closed outcomes.
 
 ## Architecture
 
