@@ -20,6 +20,9 @@ jobs:
 
       - name: Run fail-closed gate suite
         run: python run_gate.py --no-seal
+
+      - name: Check gate verdicts
+        run: python -m tests.test_verdicts
     
       - name: Run tamper-detection test
         run: python -m tests.test_tamper
